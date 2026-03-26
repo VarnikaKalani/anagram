@@ -512,11 +512,14 @@ export default function AnagramDuelApp() {
   return (
     <main className="mx-auto min-h-screen w-full max-w-6xl px-4 py-8 md:px-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-heading text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">Anagram</h1>
+        <div>
+          <h1 className="font-heading bg-gradient-to-r from-brand-600 to-indigo-400 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent md:text-4xl">Anagram</h1>
+          <p className="mt-0.5 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Arena</p>
+        </div>
         <button
           type="button"
           onClick={() => setShowRulesModal(true)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-900 transition hover:bg-slate-50"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-200 bg-brand-50 text-brand-600 transition hover:bg-brand-100"
           aria-label="Game rules"
         >
           <QuestionIcon />
@@ -533,43 +536,48 @@ export default function AnagramDuelApp() {
             className="panel-glass grid gap-6 rounded-2xl p-5 md:grid-cols-2 md:p-8"
           >
             <div className="space-y-4">
-              <p className="inline-flex rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.08em] text-slate-700">
+              <p className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] text-brand-600">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                 Two Player
               </p>
-              <h2 className="font-heading whitespace-nowrap text-[clamp(0.95rem,2.8vw,1.75rem)] font-semibold leading-tight text-slate-900">
-                60 seconds. 6 letters. One winner.
+              <h2 className="font-heading text-[clamp(1.1rem,3vw,1.9rem)] font-extrabold leading-tight text-slate-900">
+                60 seconds.<br />6 letters.<br />One winner.
               </h2>
-              <p className="text-sm text-slate-600">
-                Create a room, share the 6-digit code, and start when both players are connected.
+              <p className="text-sm leading-relaxed text-slate-500">
+                Create a room, share the 6-digit code, and start when both players are ready.
               </p>
-              <div className="rounded-xl border border-slate-300 bg-white p-4">
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Your Name</label>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <label className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Your Name</label>
                 <input
                   value={nameInput}
                   maxLength={24}
                   onChange={(event) => setNameInput(event.target.value)}
                   placeholder="Player name"
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none ring-slate-300 transition focus:ring-2"
+                  className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium outline-none ring-brand-300 transition focus:border-brand-400 focus:ring-2"
                 />
               </div>
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-400">
                 <StatusDot state={connectionState} />
-                Server: {connectionLabel}
+                <span className={connectionState === "online" ? "text-emerald-600" : connectionState === "connecting" ? "text-amber-500" : "text-rose-500"}>
+                  Server {connectionLabel}
+                </span>
               </div>
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-xl border border-slate-300 bg-white p-4">
-                <h3 className="font-heading text-xl font-semibold text-slate-900">Create Room</h3>
-                <p className="mt-1 text-sm text-slate-600">Generate a 6-digit code instantly.</p>
-                <div className="mt-3 inline-flex rounded-xl border border-slate-300 bg-slate-50 p-1">
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-tile">
+                <h3 className="font-heading text-xl font-bold text-slate-900">Create Room</h3>
+                <p className="mt-1 text-sm text-slate-500">Generate a 6-digit code instantly.</p>
+                <div className="mt-4 inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
                   {(Object.keys(DIFFICULTY_LABELS) as DifficultyMode[]).map((mode) => (
                     <button
                       key={mode}
                       type="button"
                       onClick={() => setSelectedMode(mode)}
-                      className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] transition ${
-                        selectedMode === mode ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                      className={`rounded-lg px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition ${
+                        selectedMode === mode
+                          ? "bg-brand-600 text-white shadow-sm"
+                          : "text-slate-500 hover:text-slate-800"
                       }`}
                     >
                       {DIFFICULTY_LABELS[mode]}
@@ -578,24 +586,24 @@ export default function AnagramDuelApp() {
                 </div>
                 <button
                   onClick={createRoom}
-                  className="pill mt-4 w-full pill-primary"
+                  className="pill mt-4 w-full pill-primary py-3 text-sm"
                 >
                   Create Room
                 </button>
               </div>
 
-              <div className="rounded-xl border border-slate-300 bg-white p-4">
-                <h3 className="font-heading text-xl font-semibold text-slate-900">Join Room</h3>
-                <p className="mt-1 text-sm text-slate-600">Enter your friend&apos;s code.</p>
+              <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-tile">
+                <h3 className="font-heading text-xl font-bold text-slate-900">Join Room</h3>
+                <p className="mt-1 text-sm text-slate-500">Enter your friend&apos;s code.</p>
                 <input
                   value={joinCodeInput}
                   onChange={(event) => setJoinCodeInput(event.target.value.replace(/\D/g, "").slice(0, 6))}
                   placeholder="6-digit code"
-                  className="mt-3 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm tracking-[0.22em] outline-none ring-slate-300 transition focus:ring-2"
+                  className="mt-4 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold tracking-[0.24em] outline-none ring-brand-300 transition focus:border-brand-400 focus:ring-2"
                 />
                 <button
                   onClick={joinRoom}
-                  className="pill mt-3 w-full pill-secondary"
+                  className="pill mt-3 w-full pill-secondary py-3 text-sm"
                 >
                   Join Room
                 </button>
@@ -614,11 +622,15 @@ export default function AnagramDuelApp() {
           >
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Room Code</p>
-                <p className="font-heading text-4xl font-semibold tracking-[0.16em] text-slate-900">{room.code}</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.12em] text-slate-500">Mode: {DIFFICULTY_LABELS[room.mode]}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Room Code</p>
+                <p className="font-heading mt-1 text-4xl font-extrabold tracking-[0.18em] text-brand-600">{room.code}</p>
+                <span className={`mt-2 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] ${
+                  room.mode === "easy" ? "border-emerald-200 bg-emerald-50 text-emerald-700" :
+                  room.mode === "medium" ? "border-amber-200 bg-amber-50 text-amber-700" :
+                  "border-rose-200 bg-rose-50 text-rose-700"
+                }`}>{DIFFICULTY_LABELS[room.mode]}</span>
               </div>
-              <button onClick={copyCode} className="pill pill-secondary">
+              <button onClick={copyCode} className="pill pill-secondary gap-1.5">
                 Copy Code
               </button>
             </div>
@@ -626,16 +638,32 @@ export default function AnagramDuelApp() {
             <div className="grid gap-3 md:grid-cols-2">
               {[0, 1].map((index) => {
                 const player = room.players[index];
+                const isHost = player?.id === room.hostId;
+                const isConnected = player?.connected;
                 return (
-                  <div key={index} className="rounded-xl border border-slate-300 bg-white p-4">
-                    <p className="text-xs uppercase tracking-[0.12em] text-slate-500">
-                      Player {index + 1}
-                      {player?.id === room.hostId ? " • Host" : ""}
+                  <div key={index} className={`rounded-xl border p-4 transition ${
+                    player && isConnected
+                      ? "border-emerald-200 bg-emerald-50"
+                      : player
+                        ? "border-rose-200 bg-rose-50"
+                        : "border-dashed border-slate-300 bg-slate-50"
+                  }`}>
+                    <div className="flex items-center justify-between">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                        Player {index + 1}
+                      </p>
+                      {isHost && (
+                        <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-600">Host</span>
+                      )}
+                    </div>
+                    <p className={`mt-1 text-lg font-bold ${player ? "text-slate-800" : "text-slate-300"}`}>
+                      {player?.name ?? "Waiting..."}
                     </p>
-                    <p className="mt-1 text-lg font-semibold text-slate-800">{player?.name ?? `Waiting...`}</p>
-                    <div className="mt-2 flex items-center gap-2 text-sm text-slate-600">
-                      <StatusDot state={player?.connected ? "online" : "offline"} />
-                      {player ? (player.connected ? "Connected" : "Disconnected") : "Not joined"}
+                    <div className="mt-2 flex items-center gap-2 text-xs font-semibold">
+                      <StatusDot state={player ? (isConnected ? "online" : "offline") : "offline"} />
+                      <span className={player && isConnected ? "text-emerald-600" : player ? "text-rose-500" : "text-slate-400"}>
+                        {player ? (isConnected ? "Ready" : "Disconnected") : "Not joined yet"}
+                      </span>
                     </div>
                   </div>
                 );
@@ -646,7 +674,7 @@ export default function AnagramDuelApp() {
               <button
                 onClick={startRound}
                 disabled={!canStart}
-                className="pill rounded-xl border border-black bg-black px-6 py-3 text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="pill pill-primary rounded-xl px-6 py-3 text-base disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Start Round
               </button>
@@ -654,11 +682,11 @@ export default function AnagramDuelApp() {
                 Exit
               </button>
             </div>
-            <p className="mt-4 text-sm text-slate-600">
+            <p className="mt-4 text-sm text-slate-500">
               {canStart
-                ? "Both players are ready. You can start the round."
+                ? "Both players are ready — start the round!"
                 : room.players.length < 2 || room.players.some((player) => !player.connected)
-                  ? "Waiting for both players to connect. Use this code to join from another device."
+                  ? "Waiting for both players to connect. Share this code to invite."
                   : "Waiting for the host to start the round."}
             </p>
           </motion.section>
@@ -674,27 +702,31 @@ export default function AnagramDuelApp() {
           >
             <div className="panel-glass rounded-2xl p-4 md:p-6">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="rounded-xl border border-slate-300 bg-white px-4 py-2">
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">Room</p>
-                  <p className="font-heading text-lg font-semibold tracking-[0.12em] text-slate-900">{room.code}</p>
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-slate-500">{DIFFICULTY_LABELS[room.mode]}</p>
+                <div className="rounded-xl border border-brand-100 bg-brand-50 px-4 py-2">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-400">Room</p>
+                  <p className="font-heading text-lg font-extrabold tracking-[0.14em] text-brand-700">{room.code}</p>
+                  <span className={`inline-block text-[10px] font-bold uppercase tracking-wide ${
+                    room.mode === "easy" ? "text-emerald-600" :
+                    room.mode === "medium" ? "text-amber-600" :
+                    "text-rose-600"
+                  }`}>{DIFFICULTY_LABELS[room.mode]}</span>
                 </div>
-                <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2">
+                <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
                   <StatusDot state={connectionState} />
-                  <span className="text-xs font-semibold text-slate-600">{connectionLabel}</span>
+                  <span className={`text-xs font-semibold ${connectionState === "online" ? "text-emerald-600" : connectionState === "connecting" ? "text-amber-500" : "text-rose-500"}`}>{connectionLabel}</span>
                 </div>
               </div>
 
               {disconnectRemainingSec > 0 && (
-                <div className="mb-4 rounded-xl border border-slate-400 bg-slate-100 px-4 py-3 text-sm text-slate-700">
-                  Opponent disconnected, waiting {disconnectRemainingSec}s...
+                <div className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800">
+                  ⚠️ Opponent disconnected — waiting {disconnectRemainingSec}s...
                 </div>
               )}
 
               <div className="mb-5 flex items-center gap-4">
                 <TimerRing remainingMs={remainingMs} durationSec={room.durationSec} />
                 <div className="grid flex-1 grid-cols-2 gap-2">
-                  <ScoreCard title="You" score={myPlayer?.score ?? 0} words={myPlayer?.words.length ?? 0} />
+                  <ScoreCard title="You" score={myPlayer?.score ?? 0} words={myPlayer?.words.length ?? 0} isYou />
                   <ScoreCard title={opponentPlayer?.name ?? "Opponent"} score={opponentPlayer?.score ?? 0} words={opponentPlayer?.words.length ?? 0} />
                 </div>
               </div>
@@ -702,38 +734,56 @@ export default function AnagramDuelApp() {
               <div className="grid grid-cols-6 gap-2">
                 {room.letters.map((letter, index) => {
                   const used = selectedIndices.includes(index);
+                  const selectionPos = selectedIndices.indexOf(index);
                   return (
                     <button
                       key={`${letter}-${index}`}
                       onClick={() => tapLetter(index)}
                       disabled={used}
-                      className="tile-tap rounded-xl border border-slate-400 bg-slate-100 py-4 text-2xl font-semibold uppercase text-slate-900 disabled:opacity-35"
+                      className={`tile-tap relative flex h-16 items-center justify-center rounded-xl border-2 text-2xl font-extrabold uppercase shadow-tile ${
+                        used
+                          ? "border-brand-300 bg-brand-100 text-brand-400 opacity-60 cursor-not-allowed"
+                          : "border-slate-200 bg-white text-slate-900"
+                      }`}
                     >
                       {letter}
+                      {used && selectionPos >= 0 && (
+                        <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-600 text-[9px] font-bold text-white">
+                          {selectionPos + 1}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="mt-4 rounded-xl border border-slate-300 bg-white p-3">
-                <p className="text-xs uppercase tracking-[0.12em] text-slate-500">Current Word</p>
-                <p className="font-heading text-3xl font-semibold tracking-[0.1em] text-slate-900">{currentWord || "—"}</p>
-                <p className="text-xs text-slate-500">
-                  {currentWord.length > 0 ? `${currentWord.length} letters • ${pointsForLength(currentWord.length)} pts` : "Tap letters in order"}
+              <div className={`mt-4 rounded-xl border p-4 transition ${
+                currentWord.length >= 3
+                  ? "border-brand-200 bg-brand-50"
+                  : "border-slate-200 bg-slate-50"
+              }`}>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Current Word</p>
+                <p className={`font-heading text-3xl font-extrabold tracking-[0.12em] ${currentWord.length >= 3 ? "text-brand-700" : "text-slate-300"}`}>
+                  {currentWord || "—"}
+                </p>
+                <p className={`mt-0.5 text-xs font-medium ${currentWord.length >= 3 ? "text-brand-500" : "text-slate-400"}`}>
+                  {currentWord.length > 0
+                    ? `${currentWord.length} letters · ${pointsForLength(currentWord.length)} pts`
+                    : "Tap letters to build a word"}
                 </p>
               </div>
 
               <div className="relative mt-3 grid grid-cols-3 gap-2">
-                <button onClick={undoLast} className="pill pill-secondary rounded-xl py-3 text-sm">
-                  Backspace
+                <button onClick={undoLast} className="pill pill-secondary rounded-xl py-3 text-sm font-semibold">
+                  ← Back
                 </button>
-                <button onClick={clearSelection} className="pill pill-secondary rounded-xl py-3 text-sm">
+                <button onClick={clearSelection} className="pill pill-secondary rounded-xl py-3 text-sm font-semibold">
                   Clear
                 </button>
                 <button
                   onClick={submitWord}
                   disabled={submitDisabled}
-                  className="pill rounded-xl border border-black bg-black py-3 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                  className="pill pill-primary rounded-xl py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Submit
                 </button>
@@ -749,9 +799,9 @@ export default function AnagramDuelApp() {
             <div className="space-y-4">
               <div className="panel-glass rounded-2xl p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="font-heading text-lg font-semibold text-slate-900">Your Words</h3>
+                  <h3 className="font-heading text-lg font-bold text-slate-900">Your Words</h3>
                   <div className="flex items-center gap-2">
-                    <label className="inline-flex items-center gap-2 text-xs text-slate-600">
+                    <label className="inline-flex items-center gap-2 text-xs text-slate-500">
                       <input
                         type="checkbox"
                         checked={soundEnabled}
@@ -762,7 +812,10 @@ export default function AnagramDuelApp() {
                     </label>
                   </div>
                 </div>
-                <p className="mb-3 text-xs text-slate-600">Opponent words found: {opponentPlayer?.words.length ?? 0}</p>
+                <p className="mb-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-500">
+                  <span className="h-1.5 w-1.5 rounded-full bg-slate-400" />
+                  Opponent: {opponentPlayer?.words.length ?? 0} {(opponentPlayer?.words.length ?? 0) === 1 ? "word" : "words"}
+                </p>
                 <WordList entries={myPlayer?.words ?? []} emptyLabel="No words yet" />
               </div>
             </div>
@@ -777,57 +830,66 @@ export default function AnagramDuelApp() {
             exit={{ opacity: 0, y: -8 }}
             className="panel-glass rounded-2xl p-5 md:p-8"
           >
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs uppercase tracking-[0.12em] text-slate-500">Round Complete</p>
-                <h2 className="font-heading text-3xl font-semibold text-slate-900">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Round Complete</p>
+                <h2 className="font-heading mt-1 text-3xl font-extrabold text-slate-900">
                   {myPlayer && opponentPlayer
                     ? myPlayer.score === opponentPlayer.score
-                      ? "It’s a tie!"
+                      ? "🤝 It’s a tie!"
                       : myPlayer.score > opponentPlayer.score
-                        ? "You win!"
-                        : `${opponentPlayer.name} wins`
+                        ? "🎉 You win!"
+                        : `${opponentPlayer.name} wins!`
                     : "Results"}
                 </h2>
               </div>
-              <div className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-right">
-                <p className="text-xs uppercase tracking-[0.12em] text-slate-500">Room</p>
-                <p className="font-heading text-lg font-semibold tracking-[0.12em] text-slate-900">{room.code}</p>
+              <div className="rounded-xl border border-brand-100 bg-brand-50 px-4 py-2 text-right">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-brand-400">Room</p>
+                <p className="font-heading text-lg font-extrabold tracking-[0.14em] text-brand-700">{room.code}</p>
               </div>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
-              <ResultCard label="You" score={myPlayer?.score ?? 0} words={myPlayer?.words.length ?? 0} longest={myPlayer?.longestWord ?? ""} />
+              <ResultCard
+                label="You"
+                score={myPlayer?.score ?? 0}
+                words={myPlayer?.words.length ?? 0}
+                longest={myPlayer?.longestWord ?? ""}
+                isWinner={Boolean(myPlayer && opponentPlayer && myPlayer.score > opponentPlayer.score)}
+              />
               <ResultCard
                 label={opponentPlayer?.name ?? "Opponent"}
                 score={opponentPlayer?.score ?? 0}
                 words={opponentPlayer?.words.length ?? 0}
                 longest=""
+                isWinner={Boolean(myPlayer && opponentPlayer && opponentPlayer.score > myPlayer.score)}
               />
             </div>
 
-            <div className="mt-4 grid gap-4 lg:grid-cols-2">
-              <div className="rounded-xl border border-slate-300 bg-white p-4">
-                <h3 className="mb-2 font-heading text-lg font-semibold text-slate-900">Your Words</h3>
+            <div className="mt-5 grid gap-4 lg:grid-cols-2">
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="mb-3 font-heading text-base font-bold text-slate-800">Your Words</h3>
                 <WordList entries={myPlayer?.words ?? []} emptyLabel="No words found" />
               </div>
-              <div className="rounded-xl border border-slate-300 bg-white p-4">
-                <h3 className="mb-2 font-heading text-lg font-semibold text-slate-900">Opponent Words</h3>
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="mb-3 font-heading text-base font-bold text-slate-800">Opponent Words</h3>
                 <WordList entries={opponentPlayer?.words ?? []} emptyLabel="No words found" />
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-slate-300 bg-white p-4">
-              <h3 className="mb-2 font-heading text-lg font-semibold text-slate-900">Possible Words</h3>
-              <p className="mb-3 text-sm text-slate-600">Total possible: {roundAllValidWords.length}</p>
+            <div className="mt-4 rounded-xl border border-slate-200 bg-white p-4">
+              <div className="mb-3 flex items-center gap-2">
+                <h3 className="font-heading text-base font-bold text-slate-800">All Possible Words</h3>
+                <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-bold text-slate-500">{roundAllValidWords.length}</span>
+              </div>
               <PossibleWordsList words={roundAllValidWords} />
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               <button
                 onClick={rematch}
                 disabled={!isHost}
-                className="pill rounded-xl border border-black bg-black px-6 py-3 text-base font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+                className="pill pill-primary rounded-xl px-6 py-3 text-base font-bold disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Rematch
               </button>
@@ -840,7 +902,7 @@ export default function AnagramDuelApp() {
                 Exit to Home
               </button>
             </div>
-            {!isHost && <p className="mt-3 text-sm text-slate-600">Only the host can start a rematch.</p>}
+            {!isHost && <p className="mt-3 text-sm text-slate-400">Only the host can start a rematch.</p>}
           </motion.section>
         )}
       </AnimatePresence>
@@ -860,27 +922,34 @@ export default function AnagramDuelApp() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.16 }}
-              className="mx-auto mt-16 w-full max-w-xl rounded-2xl border border-slate-300 bg-white p-5 shadow-soft md:mt-24"
+              className="mx-auto mt-16 w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-soft md:mt-24"
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="mb-4">
-                <h2 className="font-heading text-2xl font-semibold text-slate-900">How to Play</h2>
+              <div className="mb-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-500">Quick Guide</p>
+                <h2 className="font-heading mt-1 text-2xl font-extrabold text-slate-900">How to Play</h2>
               </div>
-              <ul className="space-y-2 text-sm text-slate-700">
-                <li>1. You get 6 letters and 60 seconds.</li>
-                <li>2. Tap letters in order to build a word, then press Submit.</li>
-                <li>3. Words must be at least 3 letters long.</li>
-                <li>4. Words must be valid to score.</li>
-                <li>5. You can&apos;t score the same word twice.</li>
-                <li>6. Longer words give more points.</li>
-                <li>7. Round ends at 0 seconds or when all valid words are found.</li>
+              <ul className="space-y-3">
+                {[
+                  ["🔤", "You get 6 letters and 60 seconds"],
+                  ["👆", "Tap letters in order to build a word, then press Submit"],
+                  ["📏", "Words must be at least 3 letters long and valid"],
+                  ["🚫", "You can't score the same word twice"],
+                  ["⭐", "Longer words score more points (3→1pt, 4→2pt, 5→4pt, 6→7pt)"],
+                  ["⏱️", "Round ends at 0 seconds or when all valid words are found"],
+                ].map(([icon, text]) => (
+                  <li key={text as string} className="flex items-start gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
+                    <span className="shrink-0 text-base">{icon}</span>
+                    <span>{text}</span>
+                  </li>
+                ))}
               </ul>
               <button
                 type="button"
                 onClick={() => setShowRulesModal(false)}
-                className="pill pill-primary mt-5 w-full py-3 text-sm"
+                className="pill pill-primary mt-5 w-full py-3 text-sm font-bold"
               >
-                Got it
+                Got it!
               </button>
             </motion.section>
           </motion.div>
@@ -894,14 +963,17 @@ export default function AnagramDuelApp() {
             initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
-            className={`fixed bottom-5 left-1/2 z-40 w-[min(92vw,460px)] -translate-x-1/2 rounded-2xl border px-4 py-3 text-sm shadow-soft ${
+            className={`fixed bottom-5 left-1/2 z-40 flex w-[min(92vw,460px)] -translate-x-1/2 items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-soft ${
               toast.kind === "success"
-                ? "border-slate-400 bg-white text-slate-800"
+                ? "border-emerald-300 bg-emerald-50 text-emerald-900"
                 : toast.kind === "error"
-                  ? "border-slate-600 bg-white text-slate-900"
-                  : "border-slate-300 bg-white text-slate-700"
+                  ? "border-rose-300 bg-rose-50 text-rose-900"
+                  : "border-brand-200 bg-brand-50 text-brand-900"
             }`}
           >
+            <span className="shrink-0 text-base">
+              {toast.kind === "success" ? "✓" : toast.kind === "error" ? "✕" : "ℹ"}
+            </span>
             {toast.text}
           </motion.div>
         )}
@@ -916,44 +988,50 @@ function TimerRing({ remainingMs, durationSec }: { remainingMs: number; duration
   const progress = durationSec <= 0 ? 0 : Math.max(0, Math.min(1, remainingMs / (durationSec * 1000)));
   const offset = circumference * (1 - progress);
   const remainingSeconds = Math.ceil(remainingMs / 1000);
+  const isUrgent = remainingMs <= 10000 && remainingMs > 0;
+  const isWarning = remainingMs <= 30000 && remainingMs > 10000;
+  const timerColor = isUrgent ? "#ef4444" : isWarning ? "#f59e0b" : "#6366f1";
+  const trackColor = isUrgent ? "rgba(239,68,68,0.12)" : isWarning ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.12)";
+  const textColor = isUrgent ? "text-rose-600" : isWarning ? "text-amber-600" : "text-slate-900";
 
   return (
-    <div className="panel-glass flex h-28 w-28 items-center justify-center rounded-3xl p-2">
+    <div className={`flex h-28 w-28 items-center justify-center rounded-3xl border p-2 shadow-tile ${
+      isUrgent ? "border-rose-200 bg-rose-50" : isWarning ? "border-amber-200 bg-amber-50" : "border-brand-100 bg-brand-50"
+    } ${isUrgent ? "timer-urgent" : ""}`}>
       <div className="relative h-24 w-24">
         <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-          <circle cx="50" cy="50" r={radius} strokeWidth="8" stroke="rgba(148,163,184,0.2)" fill="none" />
+          <circle cx="50" cy="50" r={radius} strokeWidth="8" stroke={trackColor} fill="none" />
           <circle
             cx="50"
             cy="50"
             r={radius}
             strokeWidth="8"
-            stroke="url(#timerGradient)"
+            stroke={timerColor}
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             fill="none"
+            style={{ transition: "stroke-dashoffset 0.5s linear, stroke 0.5s ease" }}
           />
-          <defs>
-            <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#111111" />
-              <stop offset="100%" stopColor="#4b5563" />
-            </linearGradient>
-          </defs>
         </svg>
         <div className="ring-value absolute inset-0 grid place-items-center">
-          <span className="font-heading text-2xl font-semibold text-slate-900">{Math.max(0, remainingSeconds)}</span>
+          <span className={`font-heading text-2xl font-bold tabular-nums ${textColor}`}>{Math.max(0, remainingSeconds)}</span>
         </div>
       </div>
     </div>
   );
 }
 
-function ScoreCard({ title, score, words }: { title: string; score: number; words: number }) {
+function ScoreCard({ title, score, words, isYou }: { title: string; score: number; words: number; isYou?: boolean }) {
   return (
-    <div className="rounded-xl border border-slate-300 bg-white px-3 py-2">
-      <p className="truncate text-[11px] uppercase tracking-[0.11em] text-slate-500">{title}</p>
-      <p className="text-2xl font-semibold text-slate-900">{score}</p>
-      <p className="text-xs text-slate-500">{words} words</p>
+    <div className={`rounded-xl border px-3 py-2.5 ${
+      isYou
+        ? "border-brand-200 bg-brand-50"
+        : "border-slate-200 bg-white"
+    }`}>
+      <p className={`truncate text-[11px] font-semibold uppercase tracking-[0.11em] ${isYou ? "text-brand-600" : "text-slate-500"}`}>{title}</p>
+      <p className={`text-2xl font-bold tabular-nums ${isYou ? "text-brand-700" : "text-slate-900"}`}>{score}</p>
+      <p className="text-xs text-slate-500">{words} {words === 1 ? "word" : "words"}</p>
     </div>
   );
 }
@@ -966,14 +1044,22 @@ function WordList({
   emptyLabel: string;
 }) {
   if (entries.length === 0) {
-    return <p className="text-sm text-slate-500">{emptyLabel}</p>;
+    return <p className="text-sm italic text-slate-400">{emptyLabel}</p>;
   }
   return (
-    <ul className="max-h-56 space-y-1 overflow-auto pr-1">
+    <ul className="max-h-56 space-y-1.5 overflow-auto pr-1">
       {entries.map((entry) => (
-        <li key={entry.text} className="animate-pop-in flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2 text-sm">
-          <span className="font-semibold uppercase tracking-[0.08em] text-slate-700">{entry.text}</span>
-          <span className="rounded-full bg-white px-2 py-0.5 text-xs font-bold text-slate-600">+{entry.points}</span>
+        <li key={entry.text} className="animate-pop-in flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-sm">
+          <span className="font-bold uppercase tracking-[0.1em] text-slate-800">{entry.text}</span>
+          <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+            entry.points >= 7
+              ? "bg-brand-100 text-brand-700"
+              : entry.points >= 4
+                ? "bg-emerald-100 text-emerald-700"
+                : entry.points >= 2
+                  ? "bg-amber-100 text-amber-700"
+                  : "bg-slate-200 text-slate-600"
+          }`}>+{entry.points}</span>
         </li>
       ))}
     </ul>
@@ -982,15 +1068,23 @@ function WordList({
 
 function PossibleWordsList({ words }: { words: string[] }) {
   if (words.length === 0) {
-    return <p className="text-sm text-slate-500">No list available.</p>;
+    return <p className="text-sm italic text-slate-400">No list available.</p>;
   }
   return (
     <div className="max-h-56 overflow-auto pr-1">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-1.5">
         {words.map((word) => (
           <span
             key={word}
-            className="rounded-full border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.06em] text-slate-700"
+            className={`rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.08em] ${
+              word.length >= 6
+                ? "border-brand-200 bg-brand-50 text-brand-700"
+                : word.length >= 5
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : word.length >= 4
+                    ? "border-amber-200 bg-amber-50 text-amber-700"
+                    : "border-slate-200 bg-slate-50 text-slate-600"
+            }`}
           >
             {word}
           </span>
@@ -1000,12 +1094,21 @@ function PossibleWordsList({ words }: { words: string[] }) {
   );
 }
 
-function ResultCard({ label, score, words, longest }: { label: string; score: number; words: number; longest: string }) {
+function ResultCard({ label, score, words, longest, isWinner }: { label: string; score: number; words: number; longest: string; isWinner?: boolean }) {
   return (
-    <div className="rounded-xl border border-slate-300 bg-white p-4">
-      <p className="text-xs uppercase tracking-[0.12em] text-slate-500">{label}</p>
-      <p className="mt-1 text-3xl font-semibold text-slate-900">{score}</p>
-      <p className="text-sm text-slate-600">{longest ? `${words} words • longest ${longest.toUpperCase()}` : `${words} words`}</p>
+    <div className={`rounded-xl border p-4 ${
+      isWinner
+        ? "winner-card border-brand-300 bg-gradient-to-br from-brand-50 to-indigo-100"
+        : "border-slate-200 bg-white"
+    }`}>
+      <div className="flex items-center gap-2">
+        {isWinner && <span className="text-lg" role="img" aria-label="trophy">🏆</span>}
+        <p className={`text-xs font-semibold uppercase tracking-[0.12em] ${isWinner ? "text-brand-600" : "text-slate-500"}`}>{label}</p>
+      </div>
+      <p className={`mt-1 text-4xl font-bold tabular-nums ${isWinner ? "text-brand-700" : "text-slate-900"}`}>{score}</p>
+      <p className={`mt-0.5 text-sm ${isWinner ? "text-brand-600" : "text-slate-600"}`}>
+        {longest ? `${words} words · longest ${longest.toUpperCase()}` : `${words} words`}
+      </p>
     </div>
   );
 }
@@ -1024,22 +1127,28 @@ function StatusDot({ state }: { state: "online" | "offline" | "connecting" }) {
   return (
     <span
       className={`inline-block h-2.5 w-2.5 rounded-full ${
-        state === "online" ? "bg-slate-900" : state === "connecting" ? "bg-slate-500" : "bg-slate-300"
+        state === "online"
+          ? "bg-emerald-500"
+          : state === "connecting"
+            ? "animate-pulse bg-amber-400"
+            : "bg-rose-500"
       }`}
     />
   );
 }
 
 function ConfettiBurst({ seed }: { seed: number }) {
-  const dots = Array.from({ length: 8 }, (_, index) => {
-    const angle = (Math.PI * 2 * index) / 8;
-    const dx = Math.cos(angle) * 40;
-    const dy = Math.sin(angle) * 24;
-    const colors = ["#111111", "#374151", "#6b7280", "#9ca3af", "#d1d5db"];
+  const colors = ["#6366f1", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#06b6d4", "#f97316"];
+  const dots = Array.from({ length: 10 }, (_, index) => {
+    const angle = (Math.PI * 2 * index) / 10 + (seed % 10) * 0.1;
+    const radius = 36 + (index % 3) * 10;
+    const dx = Math.cos(angle) * radius;
+    const dy = Math.sin(angle) * (radius * 0.65);
     return {
       dx,
       dy,
-      color: colors[(seed + index) % colors.length]
+      color: colors[(seed + index) % colors.length],
+      size: index % 3 === 0 ? 10 : 7
     };
   });
 
@@ -1048,10 +1157,12 @@ function ConfettiBurst({ seed }: { seed: number }) {
       {dots.map((dot, index) => (
         <span
           key={`${seed}-${index}`}
-          className="confetti-dot absolute left-1/2 top-1/2 h-2 w-2 rounded-full"
+          className="confetti-dot absolute rounded-full"
           style={{
             left: `calc(50% + ${dot.dx}px)`,
             top: `calc(50% + ${dot.dy}px)`,
+            width: dot.size,
+            height: dot.size,
             backgroundColor: dot.color,
             transform: "translate(-50%, -50%)"
           }}

@@ -14,24 +14,26 @@ body {
   margin: 0;
   min-height: 100vh;
   color: #111111;
-  background: #f5f5f5;
+  background: #f0f0f5;
+  background-image: radial-gradient(ellipse at 20% 10%, rgba(99,102,241,0.06) 0%, transparent 60%),
+                    radial-gradient(ellipse at 80% 90%, rgba(139,92,246,0.05) 0%, transparent 60%);
   font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
 }
 
 .panel-glass {
-  @apply rounded-2xl border border-slate-300 bg-white shadow-soft;
+  @apply rounded-2xl border border-slate-200 bg-white shadow-soft;
 }
 
 .pill {
-  @apply rounded-full px-4 py-2 text-sm font-semibold transition-transform duration-150 active:scale-[0.98];
+  @apply rounded-full px-4 py-2 text-sm font-semibold transition-all duration-150 active:scale-[0.97];
 }
 
 .pill-primary {
-  @apply border border-black bg-black text-white;
+  @apply border border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700 hover:border-indigo-700;
 }
 
 .pill-secondary {
-  @apply border border-slate-400 bg-white text-slate-700;
+  @apply border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50;
 }
 
 .ring-value {
@@ -39,17 +41,25 @@ body {
 }
 
 .tile-tap {
-  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+  transition: transform 120ms ease, box-shadow 160ms ease, background-color 120ms ease, border-color 120ms ease;
 }
 
-.tile-tap:active {
-  transform: translateY(1px) scale(0.98);
+.tile-tap:hover:not(:disabled) {
+  border-color: #6366f1;
+  background-color: #eef2ff;
+  box-shadow: 0 4px 12px rgba(99,102,241,0.18), 0 2px 4px rgba(99,102,241,0.1);
+  transform: translateY(-1px);
+}
+
+.tile-tap:active:not(:disabled) {
+  transform: translateY(1px) scale(0.96);
+  box-shadow: 0 1px 2px rgba(99,102,241,0.12);
 }
 
 @keyframes pop-in {
   from {
     opacity: 0;
-    transform: translateY(4px) scale(0.98);
+    transform: translateY(6px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -58,20 +68,53 @@ body {
 }
 
 .animate-pop-in {
-  animation: pop-in 240ms ease;
+  animation: pop-in 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes confetti-rise {
   from {
-    transform: translateY(0) scale(1);
+    transform: translate(-50%, -50%) scale(1);
     opacity: 0.95;
   }
   to {
-    transform: translateY(-40px) scale(0.4);
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -40px))) scale(0.3);
     opacity: 0;
   }
 }
 
 .confetti-dot {
-  animation: confetti-rise 720ms ease-out forwards;
+  animation: confetti-rise 680ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+@keyframes timer-urgent {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.timer-urgent {
+  animation: timer-urgent 700ms ease-in-out infinite;
+}
+
+@keyframes winner-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(99,102,241,0.1); }
+}
+
+.winner-card {
+  animation: winner-glow 2s ease-in-out infinite;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 300ms ease;
 }
